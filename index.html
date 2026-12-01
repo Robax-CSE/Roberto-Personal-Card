@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roberto Negro — Cyber Security &amp; IT Infrastructure Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg2:#0d1219;
+    --surface:#11161d;
+    --surface2:#161c25;
+    --border:#232b36;
+    --text:#e3e9f0;
+    --text-dim:#8892a0;
+    --accent:#3fc6b3;
+    --accent-dim:#2a8d80;
+    --warm:#e6b45c;
+    --red:#ff5f57;
+    --yellow:#febc2e;
+    --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:
+      radial-gradient(circle at 15% 15%, rgba(63,198,179,0.05), transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(230,180,92,0.04), transparent 40%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(63,198,179,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(63,198,179,0.03) 1px, transparent 1px);
+    background-size:36px 36px;
+    pointer-events:none;
+    mask-image: radial-gradient(circle at 50% 40%, black 0%, transparent 70%);
+  }
+  .lang-form{
+    position:fixed; top:16px; right:16px;
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    z-index:20;
+  }
+  .lang-form select{
+    background:var(--surface); color:var(--text); border:1px solid var(--border);
+    border-radius:4px; padding:4px 6px; font-family:var(--mono); font-size:12px;
+  }
+  .term{
+    width:100%; max-width:560px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(63,198,179,0.02);
+    overflow:hidden;
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:10px;
+    padding:10px 14px;
+    background:var(--bg2);
+    border-bottom:1px solid var(--border);
+  }
+  .dot{width:11px; height:11px; border-radius:50%;}
+  .dot.red{background:var(--red);}
+  .dot.yellow{background:var(--yellow);}
+  .dot.green{background:var(--accent); box-shadow:0 0 8px rgba(63,198,179,0.6); animation:pulse 2.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.45;}}
+  .addcontact-row{display:flex; gap:10px; flex-wrap:wrap; margin:4px 0 14px;}
+  .addcontact-cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:0.02em;
+    color:#08131f; background:#5b9bf2;
+    border:1px solid #5b9bf2; border-radius:8px;
+    padding:11px 18px;
+    cursor:pointer;
+  }
+  .addcontact-cta:hover{background:#78acf5;}
+  .addreminder-cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    font-family:var(--mono); font-weight:600; font-size:13px; letter-spacing:0.02em;
+    color:var(--text); background:var(--surface2);
+    border:1px solid var(--border); border-radius:8px;
+    padding:11px 18px;
+    cursor:pointer;
+  }
+  .addreminder-cta:hover{border-color:var(--accent); color:var(--accent);}
+  .followup-toast{
+    display:none; align-items:center; justify-content:space-between; gap:12px;
+    margin-top:10px; padding:12px 14px;
+    background:var(--surface2); border:1px solid var(--border); border-radius:8px;
+    font-family:var(--sans); font-size:13px; color:var(--text);
+  }
+  .followup-toast.show{display:flex; animation: toastIn 0.3s ease;}
+  @keyframes toastIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  .followup-toast .toast-text{flex:1;}
+  .followup-toast .toast-actions{display:flex; gap:8px; align-items:center; flex-shrink:0;}
+  .followup-toast .toast-close{
+    background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:15px; line-height:1; padding:2px 4px;
+  }
+  .followup-toast .toast-close:hover{color:var(--text);}
+  .term-title{margin-left:6px; font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+  .term-tabs{margin-left:auto; display:flex; gap:2px;}
+  .term-tabs button{
+    font-family:var(--mono); font-size:11px; color:var(--text-dim);
+    background:none; border:none; cursor:pointer;
+    padding:5px 10px; border-radius:5px; letter-spacing:0.02em;
+  }
+  .term-tabs button:hover{color:var(--text);}
+  .term-body{padding:26px 26px 28px;}
+  .line{font-family:var(--mono); font-size:13px; color:var(--text-dim); line-height:1.7;}
+  .line .prompt{color:var(--accent);}
+  .line .cmd{color:var(--text);}
+  #typed-name{
+    font-family:var(--mono); font-weight:700; font-size:26px; color:var(--text);
+    letter-spacing:-0.01em; margin:6px 0 2px;
+  }
+  #typed-name .cursor{
+    display:inline-block; width:9px; height:22px; background:var(--accent);
+    margin-left:4px; vertical-align:-3px; animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{0%,50%{opacity:1;} 50.01%,100%{opacity:0;}}
+  .role{font-family:var(--mono); font-size:13px; color:var(--accent); margin-bottom:18px;}
+  .role .amp{color:var(--warm);}
+  .avatar-row{display:flex; gap:16px; align-items:center; margin:6px 0 20px;}
+  .avatar{
+    width:74px; height:74px; border-radius:8px; object-fit:cover;
+    border:1px solid var(--border);
+    filter:saturate(0.9) contrast(1.05);
+  }
+  .status-block{font-family:var(--mono); font-size:12px; color:var(--text-dim); line-height:1.6;}
+  .status-block b{color:var(--text);}
+  .status-block .ok{color:var(--accent);}
+  .contact-list{list-style:none; font-family:var(--mono); font-size:13px; margin-top:10px;}
+  .contact-list li{margin-bottom:9px; display:flex; align-items:center; gap:10px;}
+  .contact-list a{color:var(--text); text-decoration:none; border-bottom:1px solid transparent;}
+  .contact-list a:hover{color:var(--accent); border-bottom-color:var(--accent);}
+  .contact-list svg{flex-shrink:0; opacity:0.85;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 22px;}
+  .tag{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.03em;
+    color:var(--accent); background:rgba(63,198,179,0.08);
+    border:1px solid rgba(63,198,179,0.22);
+    padding:5px 10px; border-radius:5px;
+  }
+  .cta-row{display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.02em;
+    padding:10px 16px; border-radius:6px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--border); color:var(--text-dim);
+    cursor:pointer; background:none;
+  }
+  .btn-primary{background:var(--accent); color:#06110f; font-weight:700; border-color:var(--accent); font-size:14.5px; padding:13px 22px;}
+  .btn-primary:hover{background:#57d4c2;}
+  .tutor-cta{
+    margin-top:4px; margin-bottom:22px;
+    border:1px dashed rgba(230,180,92,0.4);
+    background:rgba(230,180,92,0.05);
+    border-radius:8px;
+    padding:14px 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    flex-wrap:wrap;
+  }
+  .tutor-cta .msg{font-family:var(--sans); font-size:13.5px; color:var(--text);}
+  .tutor-cta .msg b{color:var(--warm);}
+  .tutor-cta a.btn{background:var(--warm); color:#1a1204; border-color:var(--warm); font-weight:600; white-space:nowrap;}
+  .tutor-cta a.btn:hover{background:#edc274;}
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(4,6,9,0.72);
+    backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center;
+    z-index:50; padding:20px;
+  }
+  .modal-backdrop.open{display:flex;}
+  .modal{
+    width:100%; max-width:600px; max-height:82vh; overflow-y:auto;
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.6);
+  }
+  .modal-bar{
+    display:flex; align-items:center; gap:10px; padding:10px 14px;
+    background:var(--bg2); border-bottom:1px solid var(--border);
+    position:sticky; top:0;
+  }
+  .modal-bar .term-title{margin-left:6px;}
+  .modal-close{
+    margin-left:auto; background:none; border:1px solid var(--border); color:var(--text-dim);
+    font-family:var(--mono); font-size:11px; padding:4px 10px; border-radius:5px; cursor:pointer;
+  }
+  .modal-close:hover{color:var(--text); border-color:var(--text-dim);}
+  .modal-body{padding:24px 26px 28px;}
+  .cmdline{font-family:var(--mono); font-size:13px; color:var(--text-dim); margin-bottom:18px;}
+  .cmdline .prompt{color:var(--accent);}
+  .cmdline .cmd{color:var(--text);}
+  .sec{margin-bottom:24px;}
+  .sec-title{font-family:var(--mono); font-weight:700; font-size:12px; letter-spacing:0.08em; color:var(--accent); margin-bottom:9px;}
+  .sec p{font-family:var(--sans); font-size:14.5px; line-height:1.75; color:var(--text);}
+  .hl{color:var(--warm); font-weight:600;}
+  .category{margin-top:18px;}
+  .cat-label{font-family:var(--mono); font-size:11.5px; font-weight:700; letter-spacing:0.08em; color:var(--warm); margin-bottom:8px;}
+  .row{display:flex; align-items:baseline; gap:10px; font-family:var(--mono); font-size:13px; padding:5px 0; border-radius:4px;}
+  .row:hover{background:rgba(63,198,179,0.05);}
+  .row::before{content:"›"; color:var(--accent-dim);}
+  .name{color:var(--text); flex:1;}
+  button:focus-visible, a:focus-visible, select:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    .dot.green{animation:none;}
+    #typed-name .cursor{animation:none;}
+  }
+  @media (max-width:480px){
+    .term-body{padding:20px 18px 22px;}
+    #typed-name{font-size:21px;}
+    .modal-body{padding:20px 18px 24px;}
+    .tutor-cta{flex-direction:column; align-items:flex-start;}
+  }
+
+</style>
+</head>
+<body>
+
+<form class="lang-form" onsubmit="return false;">
+  <label for="lang-switch">LANG:</label>
+  <select id="lang-switch">
+    <option value="en" selected>EN</option>
+    <option value="it">IT</option>
+  </select>
+</form>
+
+<div class="term">
+  <div class="term-bar">
+    <div class="dot red"></div>
+    <div class="dot yellow"></div>
+    <div class="dot green"></div>
+    <div class="term-title">roberto@secops:~</div>
+    <div class="term-tabs">
+      <button type="button" onclick="openModal('about')">~/about</button>
+      <button type="button" onclick="openModal('skills')">~/skills</button>
+    </div>
+  </div>
+
+  <div class="term-body">
+    <div class="line"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+    <div id="typed-name"></div>
+
+    <div class="role">Cyber Security <span class="amp">&amp;</span> IT Infrastructure Engineer</div>
+
+    <div class="avatar-row">
+      <img class="avatar" src="Roberto_Negro.jpg" alt="Roberto Negro">
+      <div class="status-block">
+        <div>host: <b>Edinburgh, UK</b></div>
+        <div>status: <span class="ok">● active — 3+ years securing UK businesses</span></div>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag">CYBER ESSENTIALS &amp; DCC</span>
+      <span class="tag">PENETRATION TESTING</span>
+      <span class="tag">NETWORK SECURITY</span>
+      <span class="tag">MICROSOFT 365 &amp; AZURE</span>
+      <span class="tag">PYTHON AUTOMATION</span>
+      <span class="tag">IT CONSULTANCY</span>
+    </div>
+
+    <ul class="contact-list">
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.090 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="tel:+447769431680">+44 7769 431680</a>
+      </li>
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <a href="mailto:robne996@gmail.com">robne996@gmail.com</a>
+      </li>
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.030-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.27 2.36 4.27 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        <a href="https://www.linkedin.com/in/roberto-negro-36b545162" target="_blank" rel="noopener">linkedin.com/in/roberto-negro</a>
+      </li>
+    </ul>
+
+    <div class="cta-row" style="margin-top:18px;">
+      <a class="btn btn-primary" href="mailto:robne996@gmail.com" target="_blank" rel="noopener" id="cta-contact">→ Get in touch</a>
+    </div>
+
+    <div class="addcontact-row">
+      <button class="addcontact-cta" type="button" onclick="downloadVCard()" id="cta-vcard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        <span id="cta-vcard-label">Add to Contacts</span>
+      </button>
+      <button class="addreminder-cta" type="button" onclick="downloadFollowUpEvent()" id="cta-reminder">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span id="cta-reminder-label">Schedule a Catch-up</span>
+      </button>
+    </div>
+
+    <div class="followup-toast" id="followup-toast" role="status">
+      <div class="toast-text" id="followup-toast-msg">Contact saved.</div>
+      <div class="toast-actions">
+        <button class="toast-close" type="button" onclick="closeFollowupToast()" aria-label="Dismiss">✕</button>
+      </div>
+    </div>
+
+    <div class="tutor-cta">
+      <div class="msg" id="tutor-msg">Seeking to learn? <b>I can teach you.</b></div>
+      <a class="btn" href="https://www.superprof.co.uk/cyber-security-engineer-offering-security-computer-networks-memory-forensics-computer-science-tutoring.html" target="_blank" rel="noopener" id="tutor-btn">View tutoring →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT MODAL -->
+<div class="modal-backdrop" id="modal-about" onclick="if(event.target===this) closeModal('about')">
+  <div class="modal" role="dialog" aria-label="About">
+    <div class="modal-bar">
+      <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+      <div class="term-title">roberto@secops:~/about</div>
+      <button class="modal-close" onclick="closeModal('about')">close ✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="cmdline"><span class="prompt">$</span> <span class="cmd">cat about.txt</span></div>
+
+      <div class="sec">
+        <div class="sec-title">BACKGROUND</div>
+        <p data-en="Cyber Security &amp; IT Infrastructure Engineer with 3+ years at a UK managed service provider, working across <span class='hl'>security</span>, <span class='hl'>networks</span> and <span class='hl'>cloud</span> for SMEs, schools, financial firms, public bodies and defence supply chain organisations. First-class honours BSc in Cyber Security and Digital Forensics."
+           data-it="Cyber Security &amp; IT Infrastructure Engineer con oltre 3 anni di esperienza in un managed service provider nel Regno Unito: <span class='hl'>sicurezza</span>, <span class='hl'>reti</span> e <span class='hl'>cloud</span> per PMI, scuole, società finanziarie, enti pubblici e aziende della filiera della difesa. Laureato con lode (BSc, Cyber Security and Digital Forensics)."></p>
+      </div>
+      <div class="sec">
+        <div class="sec-title">SECURITY &amp; COMPLIANCE</div>
+        <p data-en="I guide organisations through <span class='hl'>Cyber Essentials</span> and <span class='hl'>Defence Cyber Certification (DCC)</span>, run authorised <span class='hl'>penetration tests</span> and <span class='hl'>attack simulations</span>, and turn findings into practical, prioritised remediation."
+           data-it="Accompagno le organizzazioni verso <span class='hl'>Cyber Essentials</span> e <span class='hl'>Defence Cyber Certification (DCC)</span>, eseguo <span class='hl'>penetration test</span> autorizzati e <span class='hl'>simulazioni di attacco</span>, e trasformo i risultati in remediation concreta e con priorità chiare."></p>
+      </div>
+      <div class="sec">
+        <div class="sec-title">INFRASTRUCTURE</div>
+        <p data-en="<span class='hl'>100+ pfSense firewalls</span> deployed or migrated, <span class='hl'>Microsoft 365 and Azure</span> tenants built and migrated, and hands-on running of a <span class='hl'>private cloud</span> for telephony, email, DNS, CRM and monitoring."
+           data-it="Oltre <span class='hl'>100 firewall pfSense</span> installati o migrati, tenant <span class='hl'>Microsoft 365 e Azure</span> creati e migrati, e gestione pratica di un <span class='hl'>cloud privato</span> per telefonia, email, DNS, CRM e monitoraggio."></p>
+      </div>
+      <div class="sec">
+        <div class="sec-title">DELIVERY</div>
+        <p data-en="Projects <span class='hl'>end to end</span>: pre-sales, scoping and estimates, PoCs, implementation, migrations and plain-English handover documentation."
+           data-it="Progetti <span class='hl'>end-to-end</span>: pre-sales, scoping e preventivi, PoC, implementazione, migrazioni e documentazione di handover in linguaggio chiaro."></p>
+      </div>
+      <div class="sec">
+        <div class="sec-title">AUTOMATION</div>
+        <p data-en="Python tools that save time and support better decisions, from <span class='hl'>pricing and margin analysis</span> to <span class='hl'>CRM-driven sales dashboards</span>."
+           data-it="Strumenti in Python che fanno risparmiare tempo e aiutano a decidere meglio, dall'<span class='hl'>analisi di prezzi e margini</span> alle <span class='hl'>dashboard di vendita collegate al CRM</span>."></p>
+      </div>
+      <div class="sec">
+        <div class="sec-title">TEACHING</div>
+        <p data-en="Hands-on tutoring in <span class='hl'>cyber security</span>, <span class='hl'>digital forensics</span> (Volatility, Autopsy), computer networks and scripting, with lessons built for practical, immediately applicable skills."
+           data-it="Lezioni pratiche di <span class='hl'>cyber security</span>, <span class='hl'>digital forensics</span> (Volatility, Autopsy), reti informatiche e scripting, pensate per competenze reali e applicabili da subito."></p>
+      </div>
+      <div class="sec">
+        <div class="sec-title">APPROACH</div>
+        <p data-en="Proactive problem-solving, and turning technical detail into <span class='hl'>clear business decisions</span>."
+           data-it="Problem-solving proattivo, trasformando i dettagli tecnici in <span class='hl'>decisioni di business chiare</span>."></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS MODAL -->
+<div class="modal-backdrop" id="modal-skills" onclick="if(event.target===this) closeModal('skills')">
+  <div class="modal" role="dialog" aria-label="Skills">
+    <div class="modal-bar">
+      <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+      <div class="term-title">roberto@secops:~/skills</div>
+      <button class="modal-close" onclick="closeModal('skills')">close ✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="cmdline"><span class="prompt">$</span> <span class="cmd">ls skills</span></div>
+
+      <div class="category">
+        <div class="cat-label" data-en="SECURITY &amp; COMPLIANCE" data-it="SICUREZZA &amp; COMPLIANCE"></div>
+        <div class="row"><span class="name">Cyber Essentials &amp; DCC</span></div>
+        <div class="row"><span class="name" data-en="Gap Analysis &amp; Security Policies" data-it="Gap Analysis &amp; Policy di Sicurezza"></span></div>
+        <div class="row"><span class="name">Penetration Testing</span></div>
+        <div class="row"><span class="name" data-en="Attack Simulation" data-it="Simulazione di Attacchi"></span></div>
+        <div class="row"><span class="name" data-en="Security Audits &amp; Hardening" data-it="Audit di Sicurezza &amp; Hardening"></span></div>
+      </div>
+
+      <div class="category">
+        <div class="cat-label" data-en="NETWORK &amp; PERIMETER" data-it="RETE &amp; PERIMETRO"></div>
+        <div class="row"><span class="name">pfSense / Netgate</span></div>
+        <div class="row"><span class="name" data-en="VPN, Routing &amp; Firewall Rules" data-it="VPN, Routing &amp; Regole Firewall"></span></div>
+        <div class="row"><span class="name" data-en="Multi-vendor Firewall Migrations" data-it="Migrazioni Firewall Multi-vendor"></span></div>
+        <div class="row"><span class="name">Teltonika</span></div>
+      </div>
+
+      <div class="category">
+        <div class="cat-label" data-en="CLOUD &amp; IDENTITY" data-it="CLOUD &amp; IDENTITÀ"></div>
+        <div class="row"><span class="name">Microsoft 365 &amp; Exchange Online</span></div>
+        <div class="row"><span class="name">Azure / Entra ID</span></div>
+        <div class="row"><span class="name">Google Workspace</span></div>
+        <div class="row"><span class="name">SPF, DKIM &amp; DMARC</span></div>
+      </div>
+
+      <div class="category">
+        <div class="cat-label" data-en="PRIVATE CLOUD &amp; SERVICES" data-it="CLOUD PRIVATO &amp; SERVIZI"></div>
+        <div class="row"><span class="name" data-en="Hosted VoIP (FreePBX)" data-it="VoIP Hosted (FreePBX)"></span></div>
+        <div class="row"><span class="name" data-en="Monitoring &amp; Logging (Zabbix, Graylog)" data-it="Monitoraggio &amp; Logging (Zabbix, Graylog)"></span></div>
+        <div class="row"><span class="name">Linux</span></div>
+      </div>
+
+      <div class="category">
+        <div class="cat-label" data-en="AUTOMATION" data-it="AUTOMAZIONE"></div>
+        <div class="row"><span class="name">Python (Flask)</span></div>
+        <div class="row"><span class="name">PowerShell</span></div>
+        <div class="row"><span class="name" data-en="CRM Integrations" data-it="Integrazioni CRM"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const LANG_STRINGS = {
+  en: {
+    cta: '→ Get in touch',
+    vcard: 'Add to Contacts',
+    reminder: 'Schedule a Catch-up',
+    tutorMsg: 'Seeking to learn? <b>I can teach you.</b>',
+    tutorBtn: 'View tutoring →',
+    toastMsgContact: 'Contact saved to your device.',
+    toastMsgReminder: 'Catch-up reminder added for next week.'
+  },
+  it: {
+    cta: '→ Contattami',
+    vcard: 'Aggiungi ai Contatti',
+    reminder: 'Pianifica un Follow-up',
+    tutorMsg: 'Vuoi imparare? <b>Posso insegnarti.</b>',
+    tutorBtn: 'Vedi tutoring →',
+    toastMsgContact: 'Contatto salvato sul tuo dispositivo.',
+    toastMsgReminder: 'Promemoria di follow-up aggiunto per la prossima settimana.'
+  }
+};
+
+const VCARD_LINES = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:Negro;Roberto;;;",
+    "FN:Roberto Negro",
+    "TITLE:Cyber Security & IT Infrastructure Engineer",
+    "TEL;TYPE=CELL:+447769431680",
+    "EMAIL:robne996@gmail.com",
+    "URL:https://www.linkedin.com/in/roberto-negro-36b545162",
+    "ADR;TYPE=HOME:;;Edinburgh;;;;United Kingdom",
+    "END:VCARD"
+];
+const ICS_SUMMARY = "Catch up with Roberto Negro";
+const ICS_DESCRIPTION = "Quick follow-up after connecting with Roberto Negro. Email: robne996@gmail.com - Mobile: +44 7769 431680";
+
+let currentLang = 'en';
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  currentLang = lang;
+  const s = LANG_STRINGS[lang];
+  document.getElementById('cta-contact').textContent = s.cta;
+  document.getElementById('cta-vcard-label').textContent = s.vcard;
+  document.getElementById('cta-reminder-label').textContent = s.reminder;
+  document.getElementById('tutor-msg').innerHTML = s.tutorMsg;
+  document.getElementById('tutor-btn').textContent = s.tutorBtn;
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.innerHTML = lang === 'it' ? el.getAttribute('data-it') : el.getAttribute('data-en');
+  });
+  try{ localStorage.setItem('lang', lang); }catch(e){}
+}
+
+document.getElementById('lang-switch').addEventListener('change', e => setLang(e.target.value));
+
+let initialLang = 'en';
+try{ initialLang = localStorage.getItem('lang') || 'en'; }catch(e){}
+document.getElementById('lang-switch').value = initialLang;
+setLang(initialLang);
+
+// typewriter boot effect
+const target = document.getElementById('typed-name');
+const fullText = 'Roberto Negro';
+let i = 0;
+function typeStep(){
+  if(i <= fullText.length){
+    target.innerHTML = fullText.slice(0, i) + '<span class="cursor"></span>';
+    i++;
+    setTimeout(typeStep, 55);
+  }
+}
+typeStep();
+
+function downloadFile(content, type, filename){
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadVCard(){
+  downloadFile(VCARD_LINES.join('\r\n'), 'text/vcard;charset=utf-8', 'Roberto_Negro.vcf');
+  showFollowupToast('vcard');
+}
+
+function showFollowupToast(kind){
+  const toast = document.getElementById('followup-toast');
+  const msgEl = document.getElementById('followup-toast-msg');
+  msgEl.textContent = kind === 'reminder' ? LANG_STRINGS[currentLang].toastMsgReminder : LANG_STRINGS[currentLang].toastMsgContact;
+  toast.classList.add('show');
+  clearTimeout(window._followupToastTimer);
+  window._followupToastTimer = setTimeout(closeFollowupToast, 5000);
+}
+
+function closeFollowupToast(){
+  document.getElementById('followup-toast').classList.remove('show');
+}
+
+function downloadFollowUpEvent(){
+  const now = new Date();
+  const start = new Date(now);
+  start.setDate(start.getDate() + 7);
+  const end = new Date(start);
+  end.setDate(end.getDate() + 1);
+  const pad = n => String(n).padStart(2, '0');
+  const dateOnly = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  const stamp = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Roberto Negro//Contact Card//EN',
+    'BEGIN:VEVENT',
+    'UID:' + Date.now() + '@robertonegro',
+    'DTSTAMP:' + stamp,
+    'DTSTART;VALUE=DATE:' + dateOnly(start),
+    'DTEND;VALUE=DATE:' + dateOnly(end),
+    'SUMMARY:' + ICS_SUMMARY,
+    'DESCRIPTION:' + ICS_DESCRIPTION,
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ];
+  downloadFile(lines.join('\r\n'), 'text/calendar;charset=utf-8', 'Catch_up_Roberto_Negro.ics');
+  showFollowupToast('reminder');
+}
+
+function openModal(name){
+  document.getElementById('modal-' + name).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(name){
+  document.getElementById('modal-' + name).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    closeModal('about');
+    closeModal('skills');
+  }
+});
+</script>
+
+</body>
+</html>
